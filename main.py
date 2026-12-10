@@ -3,8 +3,8 @@ from bisect import bisect_left as B
 g=os.getenv
 I=g('MAKEFUN_INPUT_DIR','/input')
 O=g('MAKEFUN_OUTPUT_DIR','/output')
-f=os.listdir(I)[0]
-a=iter(map(int,open(I+'/'+f).read().split()))
+f,=os.listdir(I)
+a=map(int,open(I+'/'+f).read().split())
 r=[]
 for _ in range(next(a)):
  t=[]
