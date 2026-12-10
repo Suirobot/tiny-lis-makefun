@@ -1,8 +1,10 @@
 import os
 from bisect import bisect_left
 
-name = os.listdir('/input')[0]
-numbers = iter(map(int, open('/input/' + name).read().split()))
+src = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+dst = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+name = os.listdir(src)[0]
+numbers = iter(map(int, open(os.path.join(src, name)).read().split()))
 answers = []
 for _ in range(next(numbers)):
     tails = []
@@ -14,4 +16,4 @@ for _ in range(next(numbers)):
         else:
             tails[i] = x
     answers.append(str(len(tails)))
-open('/output/' + name[:-3] + '.out', 'w').write('\n'.join(answers) + '\n')
+open(os.path.join(dst, name[:-3] + '.out'), 'w').write('\n'.join(answers) + '\n')
