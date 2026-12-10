@@ -9,8 +9,6 @@ r=[]
 for _ in range(next(a)):
  t=[]
  for _ in range(next(a)):
-  x=next(a);i=B(t,x)
-  if i<len(t):t[i]=x
-  else:t.append(x)
+  x=next(a);i=B(t,x);t[i:i+1]=[x]
  r+=str(len(t)),
 open(O+'/'+f[:-2]+'out','w').write('\n'.join(r))
